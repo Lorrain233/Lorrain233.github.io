@@ -630,4 +630,19 @@ footer{font-size:13.5px}
   },4000);
 })();
 </script>
+<script>
+/* 交流群链接：手机走 mqqapi 唤起 QQ；PC 端 QQ 不支持群卡片，改为复制群号并提示 */
+(function(){
+  var a=document.querySelector('a.group-link'); if(!a) return;
+  var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  a.addEventListener('click', function(e){
+    if(mob) return;
+    e.preventDefault();
+    try { if (navigator.clipboard) navigator.clipboard.writeText('729265655'); } catch(err){}
+    if(a.dataset.busy) return; a.dataset.busy='1';
+    var old=a.textContent; a.textContent='已复制群号 729265655，去 QQ 搜索加群';
+    setTimeout(function(){ a.textContent=old; delete a.dataset.busy; }, 2500);
+  });
+})();
+</script>
 </body></html>
