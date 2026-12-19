@@ -524,7 +524,6 @@ footer{font-size:13.5px}
   function cleanup(){ events.forEach(function(ev){ window.removeEventListener(ev, onGesture, true); }); }
   function onGesture(e){
     if (e.target && e.target.closest && e.target.closest('.music')) return;
-    cleanup();
     if (audio.paused) start();
   }
   btn.addEventListener('click', function(){
@@ -536,9 +535,9 @@ footer{font-size:13.5px}
     if (e.target.closest && (e.target.closest('.music-play') || e.target.closest('.music-seek'))) return;
     start();
   });
-  audio.addEventListener('play', function(){ if (hint) hint.textContent = hintBase; root.classList.remove('is-blocked'); save(true); state(true); cleanup(); });
+  audio.addEventListener('play', function(){ if (hint) hint.textContent = hintBase; root.classList.remove('is-blocked'); state(true); });
   audio.addEventListener('pause', function(){ clearRetry(); state(false); });
-  audio.addEventListener('playing', clearRetry);
+  audio.addEventListener('playing', function(){ clearRetry(); save(true); cleanup(); });
   audio.addEventListener('error', function(){
     if (!audio.paused && nextSource()) { start(); return; }
     if (hint) hint.textContent = '音乐加载失败，点一下播放器重试';
