@@ -482,8 +482,8 @@ footer{font-size:13.5px}
   audio.volume = 0.4;
   var HOSTS = [
     'Wishing.mp3?v=436',
-    'https://raw.githubusercontent.com/Lorrain233/Lorrain233.github.io/main/Wishing.mp3?v=436',
     'https://gh-proxy.com/https://raw.githubusercontent.com/Lorrain233/Lorrain233.github.io/main/Wishing.mp3?v=436',
+    'https://raw.githubusercontent.com/Lorrain233/Lorrain233.github.io/main/Wishing.mp3?v=436',
     'https://cdn.jsdelivr.net/gh/Lorrain233/Lorrain233.github.io@main/Wishing.mp3?v=436'
   ];
   var srcIdx = 0, retryTimer = 0;
@@ -507,8 +507,10 @@ footer{font-size:13.5px}
     btn.setAttribute('aria-label', (on ? '暂停' : '播放') + ' Wishing');
   }
   function clearRetry(){ if (retryTimer) { clearTimeout(retryTimer); retryTimer = 0; } }
+  var resumeAt = 0;
   function nextSource(){
     if (srcIdx >= HOSTS.length - 1) { if (hint) hint.textContent = '音乐加载失败，点一下播放器重试'; root.classList.add('is-blocked'); return false; }
+    resumeAt = audio.currentTime || 0;
     srcIdx += 1; audio.src = HOSTS[srcIdx]; audio.load(); return true;
   }
   function armRetry(){
@@ -537,14 +539,28 @@ footer{font-size:13.5px}
   });
   audio.addEventListener('play', function(){ if (hint) hint.textContent = hintBase; root.classList.remove('is-blocked'); state(true); });
   audio.addEventListener('pause', function(){ clearRetry(); state(false); });
-  audio.addEventListener('playing', function(){ clearRetry(); save(true); cleanup(); });
+  audio.addEventListener('playing', function(){ clearRetry(); save(true); cleanup(); if (hint) hint.textContent = hintBase; });
+  audio.addEventListener('waiting', function(){ if (hint && !audio.paused) hint.textContent = '缓冲中…'; });
+  var lastT = 0, lastMove = 0;
+  setInterval(function(){
+    if (audio.paused || audio.ended) { lastMove = 0; return; }
+    if (audio.currentTime !== lastT) { lastT = audio.currentTime; lastMove = Date.now(); return; }
+    if (audio.readyState < 3) {
+      if (!lastMove) lastMove = Date.now();
+      else if (Date.now() - lastMove > 6000) { lastMove = Date.now(); if (nextSource()) start(); }
+    } else lastMove = 0;
+  }, 2000);
   audio.addEventListener('error', function(){
     if (!audio.paused && nextSource()) { start(); return; }
     if (hint) hint.textContent = '音乐加载失败，点一下播放器重试';
     root.classList.add('is-blocked');
   });
   audio.addEventListener('timeupdate', sync);
-  audio.addEventListener('loadedmetadata', sync);
+  audio.addEventListener('loadedmetadata', function(){
+    if (resumeAt > 1 && resumeAt < (audio.duration || Infinity) - 1) audio.currentTime = resumeAt;
+    resumeAt = 0;
+    sync();
+  });
   audio.addEventListener('ended', function(){ start(); });
   audio.addEventListener('canplay', function(){ clearRetry(); if (want && audio.paused) start(); });
   seek.addEventListener('input', function(){
