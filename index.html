@@ -5,37 +5,194 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lorrain · 个人主页</title>
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:light;--bg:#171326;--card:#ffffff;--border:#f2e2ea;--text:#3a3247;--muted:#8b8197;--accent:#e58aa8;}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:15px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#e6edf3;background:#0b0f14;}
-a{color:#4ade80;text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:760px;margin:0 auto;padding:72px 24px 48px}
-.badge{display:inline-block;padding:2px 10px;border:1px solid #1f2a37;border-radius:999px;color:#9fb0c3;font-size:12px;margin-bottom:18px}
-h1{font-size:40px;line-height:1.15;margin:0 0 10px;letter-spacing:-.5px}
-.sub{color:#8b9bb0;margin:0 0 34px}
-h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#7b8da3;margin:40px 0 14px;font-weight:600}
-.grid{display:grid;gap:12px}
-.card{display:block;padding:16px 18px;border:1px solid #1b2530;border-radius:12px;background:#0f151c;transition:border-color .15s,transform .15s}
-.card:hover{border-color:#2f6b4b;text-decoration:none;transform:translateY(-1px)}
-.card b{display:block;color:#e6edf3;font-size:16px;margin-bottom:2px}
-.card span{color:#8b9bb0;font-size:13px}
-footer{margin-top:56px;padding-top:18px;border-top:1px solid #16202b;color:#5f7086;font-size:12px}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font:14px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 首屏大图 ---------- */
+.hero{position:relative;min-height:540px;height:76vh;max-height:760px;display:flex;flex-direction:column;overflow:hidden;
+ background-image:linear-gradient(180deg,rgba(20,16,36,.08),rgba(20,16,36,.5) 72%,var(--bg)),url("hero.jpg"),linear-gradient(135deg,#2a2145,#4b3a6b 45%,#8a6a9c);
+ background-size:cover,cover,cover;background-position:center;background-repeat:no-repeat;}
+.topnav{position:relative;display:flex;align-items:center;gap:26px;padding:18px 32px;color:#fff;font-size:13px;letter-spacing:.04em;z-index:5}
+.topnav .brand{font-weight:700;font-size:15px;letter-spacing:.12em;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif}
+.topnav .links{display:flex;gap:24px;opacity:.92}
+.topnav .links a:hover{opacity:.75}
+.topnav .spacer{flex:1}
+.topnav .search-ico{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:12px}
+.hero-inner{margin:auto;text-align:center;color:#fff;padding:0 24px 40px}
+.badge{display:inline-block;padding:3px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.85);margin-bottom:16px}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:.2em;margin:0 0 14px;text-shadow:0 2px 22px rgba(0,0,0,.5)}
+.sub{font-size:13px;letter-spacing:.24em;color:rgba(255,255,255,.86);margin:0}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:rgba(255,255,255,.8);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+
+/* ---------- 主体布局 ---------- */
+.layout{position:relative;max-width:1180px;margin:-84px auto 0;padding:0 24px 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start;z-index:2}
+.side{display:grid;gap:16px;position:sticky;top:20px}
+.intro{border-radius:14px;padding:22px 20px;color:#fff;background:linear-gradient(160deg,#e8a6ba,#c9a3c8);box-shadow:0 16px 32px -18px rgba(120,70,100,.55)}
+.intro h3{margin:0 0 8px;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:18px;font-weight:600;letter-spacing:.1em}
+.intro p{margin:0;font-size:12px;line-height:1.9;color:rgba(255,255,255,.92)}
+.side-nav{background:var(--card);border-radius:14px;padding:12px 10px;box-shadow:0 16px 34px -22px rgba(0,0,0,.4)}
+.side-nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13px}
+.side-nav a:hover{background:#faf1f5;color:var(--accent)}
+.side-nav .dot{width:14px;text-align:center;color:var(--accent);font-size:12px}
+.side-search{margin:10px 4px 2px;display:flex;align-items:center;gap:8px;background:#f7f1f4;border-radius:8px;padding:7px 10px}
+.side-search input{flex:1;border:0;background:none;outline:none;font:12px/1.6 inherit;color:var(--text);min-width:0}
+.side-search input::placeholder{color:var(--muted)}
+
+.sheet{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 26px 54px -32px rgba(0,0,0,.5)}
+.cover{position:relative;height:210px;
+ background-image:linear-gradient(180deg,rgba(30,20,50,.02),rgba(30,20,50,.42)),url("cover.jpg"),linear-gradient(120deg,#e9b6c8,#c9b6e8 50%,#a9c6e8);
+ background-size:cover;background-position:center}
+.cover .cover-title{position:absolute;right:24px;bottom:16px;color:#fff;text-align:right;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cover-title b{display:block;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:20px;letter-spacing:.08em}
+.cover-title span{font-size:11px;opacity:.88}
+.sheet-body{padding:30px 34px 36px}
+h2{font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:24px;text-align:center;letter-spacing:.1em;margin:6px 0 22px;font-weight:700;color:var(--text)}
+.lead{margin:0 0 16px;font-size:13.5px}
+.tip{background:#f6e3ea;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#9a6a7c;margin:0 0 26px;line-height:1.8}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center}
+.disclaimer{margin-top:14px;padding:12px 16px;border-radius:10px;background:#faf5f7;border:1px solid var(--border);color:var(--muted);font-size:11.5px;line-height:1.9}
+.disclaimer b{display:block;color:var(--text);font-size:12px;margin-bottom:4px;letter-spacing:.06em}
+.disclaimer a{color:var(--accent)}
+.backtop{position:fixed;right:18px;bottom:24px;width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--accent);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);font-size:15px;z-index:9}
+
+/* ---------- Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 ---------- */
+.ux{font-family:inherit;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+.ux :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+.u228{position:relative;width:100%;border-radius:24px;--o:0}
+.u228-gd{display:grid;grid-template-columns:1fr;gap:12px}
+.u228-c{position:relative;display:block;border-radius:18px;padding:1.5px;background:radial-gradient(160px circle at var(--cx) var(--cy),rgba(231,140,171,calc(var(--o) * 1)),rgba(180,150,230,calc(var(--o) * .5)) 40%,transparent 70%),var(--border);text-decoration:none;transition:transform .15s}
+.u228-c:hover{transform:translateY(-1px)}
+.u228-in{position:relative;height:100%;border-radius:16.5px;background:radial-gradient(220px circle at var(--cx) var(--cy),rgba(231,140,171,calc(var(--o) * .13)),transparent 60%),var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.u228-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#faf1f5;box-shadow:inset 0 0 0 1px var(--border);margin-bottom:2px}
+.u228-ic svg{width:16px;height:16px}
+.u228-in b{font-size:16px;font-weight:800;color:var(--text)}
+.u228-desc{font-size:13px;font-weight:600;color:var(--muted);word-break:keep-all;line-height:1.6}
+
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr;margin-top:-60px}
+ .side{display:none}
+ .topnav{padding:14px 18px;gap:16px}
+ .topnav .links{gap:16px}
+ .sheet-body{padding:24px 20px 28px}
+}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <span class="badge">lorrain.qqc.me</span>
-  <h1>Lorrain</h1>
-  <p class="sub">我做的两个小 Mod，放在这里方便下载和查看。</p>
-
-  <h2>Mod</h2>
-  <div class="grid">
-    <div class="card"><b>米塔舒适 Mod</b><span>MiSide 单机舒适 Mod（BepInEx / IL2CPP）：恐怖模型替换为白模、危险目标红框、指定音效静音、场景提亮</span></div>
-    <div class="card"><b>星露谷运气计算 Mod</b><span>星露谷 1.6 用步数推算每日运气，不改存档；面板显示今日运气、明日运气与明日天气</span></div>
+<body id="top">
+<header class="hero">
+  <div class="snow" aria-hidden="true"></div>
+  <nav class="topnav">
+    <span class="brand">Lorrain 小屋</span>
+    <span class="links"><a href="#top">首页</a><a href="#mods">Mod</a><a href="#about">关于</a></span>
+    <span class="spacer"></span>
+    <a class="search-ico" href="#mods" aria-label="跳到 Mod">⌕</a>
+  </nav>
+  <div class="hero-inner">
+    <span class="badge">lorrain.qqc.me</span>
+    <h1>Lorrain</h1>
+    <p class="sub">我做的两个小 Mod，放在这里方便下载和查看。</p>
   </div>
+</header>
 
-  <footer>© 2026 Lorrain · lorrain.qqc.me</footer>
+<div class="layout">
+  <aside class="side">
+    <div class="intro">
+      <h3>从哪里开始</h3>
+      <p>欢迎来到我的小站。<br>这里放着米塔舒适 Mod 和星露谷运气计算 Mod。</p>
+    </div>
+    <nav class="side-nav" aria-label="站点导航">
+      <a href="#top"><span class="dot">⌂</span>首页</a>
+      <a href="#mods"><span class="dot">▤</span>Mod</a>
+      <a href="#about"><span class="dot">♡</span>关于</a>
+      <div class="side-search"><span style="color:var(--accent)">⌕</span><input id="sideSearch" type="search" placeholder="搜索 Mod…" aria-label="搜索 Mod"></div>
+    </nav>
+  </aside>
+
+  <main class="sheet">
+    <div class="cover"><div class="cover-title"><b>Lorrain · 个人主页</b><span>lorrain.qqc.me</span></div></div>
+    <div class="sheet-body">
+      <h2 id="about">我做的 Mod</h2>
+      <p class="lead">这两个是我做的小 Mod，放在这里方便下载和查看。</p>
+      <p class="tip">目前在折腾：米塔舒适 Mod（MiSide 单机舒适 Mod）与星露谷运气计算 Mod。以后有新东西也会更新到这里。</p>
+
+      <section id="mods" class="ux u228" aria-label="Mod 列表"><div class="u228-gd" role="list">
+        <div class="u228-c card" role="listitem"><div class="u228-in"><span class="u228-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19l7-14 7 14-7-3z" fill="#e58aa8"/></svg></span><b>米塔舒适 Mod</b><span class="u228-desc">MiSide 单机舒适 Mod（BepInEx / IL2CPP）：恐怖模型替换为白模、危险目标红框、指定音效静音、场景提亮</span></div></div>
+        <div class="u228-c card" role="listitem"><div class="u228-in"><span class="u228-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14l4-4 4 4 8-8M14 6h6v6" stroke="#c9a3c8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>星露谷运气计算 Mod</b><span class="u228-desc">星露谷 1.6 用步数推算每日运气，不改存档；面板显示今日运气、明日运气与明日天气</span></div></div>
+      </div></section>
+
+      <footer>© 2026 Lorrain · lorrain.qqc.me</footer>
+      <div class="disclaimer">
+        <b>免责声明</b>
+        本站为个人非营利分享站，与 MiSide、星露谷物语等游戏及其开发商、发行商无关，相关名称与版权归原权利人所有。站内 Mod 仅供学习、交流与个人娱乐使用，请支持正版游戏；使用 Mod 可能带来风险，请自行评估并备份存档，本站不对使用后果承担责任。素材（含背景、封面图片）均来自网络，如有侵权请联系删除：<a href="https://github.com/Lorrain233" target="_blank" rel="noopener">github.com/Lorrain233</a>。
+      </div>
+    </div>
+  </main>
 </div>
+
+<a class="backtop" href="#top" aria-label="返回顶部">↑</a>
+
+<script>
+/* 飘雪（装饰） */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var box = document.querySelector('.snow'); if (!box) return;
+  for (var i = 0; i < 22; i++) {
+    var s = document.createElement('i');
+    var size = (Math.random() * 3 + 2).toFixed(1);
+    s.style.left = (Math.random() * 100).toFixed(1) + '%';
+    s.style.width = size + 'px'; s.style.height = size + 'px';
+    s.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+    s.style.animationDuration = (Math.random() * 8 + 7).toFixed(1) + 's';
+    s.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+    box.appendChild(s);
+  }
+})();
+/* 搜索过滤 Mod 卡片 */
+(function(){
+  var input = document.getElementById('sideSearch'); if (!input) return;
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    Array.prototype.forEach.call(document.querySelectorAll('.u228-c'), function(el){
+      el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+    });
+  });
+})();
+/* Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 */
+(function(){
+  var root = document.querySelector('.u228'); if (!root) return;
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p = { x: -500, y: -500 }, o = 0, oT = 0, raf = 0, last = 0;
+  function cards(){ return Array.prototype.slice.call(root.querySelectorAll('.u228-c')); }
+  function apply(){
+    var rb = root.getBoundingClientRect(), k = root.offsetWidth / (rb.width || 1);
+    cards().forEach(function(el){
+      var r = el.getBoundingClientRect(), lx = p.x - (r.left - rb.left) * k, ly = p.y - (r.top - rb.top) * k;
+      el.style.setProperty('--cx', lx.toFixed(1) + 'px'); el.style.setProperty('--cy', ly.toFixed(1) + 'px'); el.style.setProperty('--o', o.toFixed(3));
+      var first = el.firstElementChild;
+      if (first) { first.style.setProperty('--cx', (lx - 1.5).toFixed(1) + 'px'); first.style.setProperty('--cy', (ly - 1.5).toFixed(1) + 'px'); }
+    });
+  }
+  function frame(now){
+    raf = 0;
+    if (!root.isConnected) return;
+    var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    o += (oT - o) * (rm ? 1 : Math.min(1, dt * (oT ? 8 : 2.5)));
+    apply();
+    if (Math.abs(oT - o) > 0.005) raf = requestAnimationFrame(frame);
+  }
+  function kick(){ if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  root.addEventListener('pointermove', function(e){
+    var b = root.getBoundingClientRect(), k = root.offsetWidth / (b.width || 1);
+    p = { x: (e.clientX - b.left) * k, y: (e.clientY - b.top) * k }; oT = 1; apply(); kick();
+  });
+  root.addEventListener('pointerleave', function(){ oT = 0; kick(); });
+  apply();
+})();
+</script>
 </body>
 </html>
