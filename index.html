@@ -2,7 +2,7 @@
 <html lang="zh-CN" style="--bg: #E6F7FF; --card: #E6F5FF; --border: #B0D6FF; --text: #2B4A75; --muted: #5E7FA8; --accent: #4F8EDB;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- site-rev: 432 -->
+<!-- site-rev: 433 -->
 <title>Lorrain · 个人主页</title>
 <style>
 @font-face{font-family:"YouRan";src:url("youren.woff2?v=432") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -495,7 +495,6 @@ footer{font-size:13.5px}
   var events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
   function cleanup(){ events.forEach(function(ev){ window.removeEventListener(ev, onGesture, true); }); }
   function onGesture(e){
-    if (!want) return;
     if (e.target && e.target.closest && e.target.closest('.music')) return;
     cleanup();
     if (audio.paused) start();
@@ -505,7 +504,7 @@ footer{font-size:13.5px}
     else { save(false); audio.pause(); }
   });
   root.addEventListener('click', function(e){
-    if (!want || !audio.paused) return;
+    if (!audio.paused) return;
     if (e.target.closest && (e.target.closest('.music-play') || e.target.closest('.music-seek'))) return;
     start();
   });
@@ -520,10 +519,8 @@ footer{font-size:13.5px}
     var d = audio.duration;
     if (isFinite(d) && d > 0) { audio.currentTime = (seek.value / 1000) * d; sync(); }
   });
-  if (want) {
-    events.forEach(function(ev){ window.addEventListener(ev, onGesture, true); });
-    start();
-  }
+  events.forEach(function(ev){ window.addEventListener(ev, onGesture, true); });
+  if (want) start(); else root.classList.add('is-blocked');
   state(!audio.paused);
   sync();
 })();
