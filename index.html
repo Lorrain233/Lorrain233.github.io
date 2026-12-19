@@ -263,7 +263,7 @@ footer{font-size:13.5px}
     <div class="intro">
       <h3>从哪里开始</h3>
       <p>欢迎来到我的小站。</p>
-      <a class="group-link" href="mqqapi://card/show_pslcard?src_type=internal&amp;version=1&amp;uin=729265655&amp;card_type=group&amp;source=qrcode">交流群：729265655</a>
+      <a class="group-link" href="https://qm.qq.com/q/MLMxU4BEkM" target="_blank" rel="noopener">交流群：729265655</a>
     </div>
     <div class="music" aria-label="音乐播放器">
       <audio src="Wishing.mp3?v=436" preload="metadata" loop></audio>
@@ -628,21 +628,6 @@ footer{font-size:13.5px}
     var t=(pv.textContent||'').replace(/\s/g,'');
     if(t==='—'||t===''){ var s=document.createElement('script'); s.src='https://events.vercount.one/js'; s.async=true; document.head.appendChild(s); }
   },4000);
-})();
-</script>
-<script>
-/* 交流群链接：手机走 mqqapi 唤起 QQ；PC 端 QQ 不支持群卡片，改为复制群号并提示 */
-(function(){
-  var a=document.querySelector('a.group-link'); if(!a) return;
-  var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  a.addEventListener('click', function(e){
-    if(mob) return;
-    e.preventDefault();
-    try { if (navigator.clipboard) navigator.clipboard.writeText('729265655'); } catch(err){}
-    if(a.dataset.busy) return; a.dataset.busy='1';
-    var old=a.textContent; a.textContent='已复制群号 729265655，去 QQ 搜索加群';
-    setTimeout(function(){ a.textContent=old; delete a.dataset.busy; }, 2500);
-  });
 })();
 </script>
 </body></html>
