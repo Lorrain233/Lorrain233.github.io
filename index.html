@@ -1,64 +1,65 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" style="--bg: #E6F7FF; --card: #E6F5FF; --border: #B0D6FF; --text: #2B4A75; --muted: #5E7FA8; --accent: #4F8EDB;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- site-rev: 413 -->
 <title>Lorrain · 个人主页</title>
 <style>
-:root{color-scheme:light;--bg:#171326;--card:#ffffff;--border:#f2e2ea;--text:#3a3247;--muted:#8b8197;--accent:#e58aa8;}
+:root{color-scheme:light;--bg:#E6F7FF;--card:#E6F5FF;--border:#B0D6FF;--text:#2B4A75;--muted:#5E7FA8;--accent:#4F8EDB;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;font:14px/1.8 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);}
 a{color:inherit;text-decoration:none}
 
 /* ---------- 首屏大图 ---------- */
-.hero{position:relative;min-height:540px;height:76vh;max-height:760px;display:flex;flex-direction:column;overflow:hidden;
- background-image:linear-gradient(180deg,rgba(20,16,36,.08),rgba(20,16,36,.5) 72%,var(--bg)),url("hero.jpg"),linear-gradient(135deg,#2a2145,#4b3a6b 45%,#8a6a9c);
- background-size:cover,cover,cover;background-position:center;background-repeat:no-repeat;}
-.topnav{position:relative;display:flex;align-items:center;gap:26px;padding:18px 32px;color:#fff;font-size:13px;letter-spacing:.04em;z-index:5}
+.hero{position:relative;min-height:540px;height:auto;max-height:none;aspect-ratio:2432/1872;display:flex;flex-direction:column;overflow:hidden;
+ background-image:linear-gradient(180deg,rgba(230,247,255,.45) 0%,rgba(230,247,255,.15) 24%,rgba(230,247,255,.10) 40%,rgba(230,247,255,.25) 64%,rgba(224,243,255,.55) 82%,var(--bg) 91%,var(--bg) 100%),url("hero.jpg"),linear-gradient(135deg,#E6F5FF,#B0D6FF 45%,#87BDFF);
+ background-size:cover,cover,cover;background-position:center,center,center;background-repeat:no-repeat;}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:8%;background:var(--bg);pointer-events:none;z-index:1}
+.topnav{position:relative;display:flex;align-items:center;gap:26px;padding:18px 32px;color:#2B4A75;font-size:13px;letter-spacing:.04em;z-index:5}
 .topnav .brand{font-weight:700;font-size:15px;letter-spacing:.12em;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif}
 .topnav .links{display:flex;gap:24px;opacity:.92}
 .topnav .links a:hover{opacity:.75}
 .topnav .spacer{flex:1}
-.topnav .search-ico{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:12px}
-.hero-inner{margin:auto;text-align:center;color:#fff;padding:0 24px 40px}
-.badge{display:inline-block;padding:3px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.85);margin-bottom:16px}
-h1{font-family:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:.2em;margin:0 0 14px;text-shadow:0 2px 22px rgba(0,0,0,.5)}
-.sub{font-size:13px;letter-spacing:.24em;color:rgba(255,255,255,.86);margin:0}
+.topnav .search-ico{width:28px;height:28px;border-radius:50%;border:1px solid rgba(43,74,117,.35);display:grid;place-items:center;font-size:12px}
+.hero-inner{position:relative;z-index:2;margin:13vw auto 0;text-align:center;color:#2B4A75;padding:0 24px 40px}
+.badge{display:inline-block;padding:3px 12px;border:1px solid var(--border);border-radius:999px;background:rgba(230,245,255,.65);font-size:11px;letter-spacing:.14em;color:#2B4A75;margin-bottom:16px}
+h1{font-family:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:.2em;margin:0 0 14px;text-shadow:2px 2px 0 rgba(255,255,255,.95),-2px 2px 0 rgba(255,255,255,.95),2px -2px 0 rgba(255,255,255,.95),-2px -2px 0 rgba(255,255,255,.95),2px 0 0 rgba(255,255,255,.95),-2px 0 0 rgba(255,255,255,.95),0 2px 0 rgba(255,255,255,.95),0 -2px 0 rgba(255,255,255,.95),0 3px 18px rgba(230,247,255,.9)}
+.sub{font-size:13px;letter-spacing:.24em;color:#2B4A75;margin:0;text-shadow:1.2px 1.2px 0 rgba(255,255,255,.95),-1.2px 1.2px 0 rgba(255,255,255,.95),1.2px -1.2px 0 rgba(255,255,255,.95),-1.2px -1.2px 0 rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8)}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-10px;border-radius:50%;background:rgba(255,255,255,.8);animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh);opacity:0}}
 
 /* ---------- 主体布局 ---------- */
-.layout{position:relative;max-width:1180px;margin:-84px auto 0;padding:0 24px 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start;z-index:2}
+.layout{position:relative;max-width:1180px;margin:min(-84px,-40.5vw) auto 0;padding:0 24px 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start;z-index:2}
 .side{display:grid;gap:16px;position:sticky;top:20px}
-.intro{border-radius:14px;padding:22px 20px;color:#fff;background:linear-gradient(160deg,#e8a6ba,#c9a3c8);box-shadow:0 16px 32px -18px rgba(120,70,100,.55)}
+.intro{border-radius:14px;padding:22px 20px;color:#1F3F6B;background:linear-gradient(160deg,#B0D6FF,#89C2FF);box-shadow:0 16px 32px -18px rgba(93,150,220,.55)}
 .intro h3{margin:0 0 8px;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:18px;font-weight:600;letter-spacing:.1em}
-.intro p{margin:0;font-size:12px;line-height:1.9;color:rgba(255,255,255,.92)}
-.side-nav{background:var(--card);border-radius:14px;padding:12px 10px;box-shadow:0 16px 34px -22px rgba(0,0,0,.4)}
+.intro p{margin:0;font-size:12px;line-height:1.9;color:rgba(31,63,107,.85)}
+.side-nav{background:var(--card);border-radius:14px;padding:12px 10px;box-shadow:0 16px 34px -22px rgba(93,150,220,.4)}
 .side-nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13px}
-.side-nav a:hover{background:#faf1f5;color:var(--accent)}
+.side-nav a:hover{background:#E0F3FF;color:#2B4A75}
 .side-nav .dot{width:14px;text-align:center;color:var(--accent);font-size:12px}
-.side-search{margin:10px 4px 2px;display:flex;align-items:center;gap:8px;background:#f7f1f4;border-radius:8px;padding:7px 10px}
+.side-search{margin:10px 4px 2px;display:flex;align-items:center;gap:8px;background:#E0F3FF;border-radius:8px;padding:7px 10px}
 .side-search input{flex:1;border:0;background:none;outline:none;font:12px/1.6 inherit;color:var(--text);min-width:0}
 .side-search input::placeholder{color:var(--muted)}
 
-.sheet{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 26px 54px -32px rgba(0,0,0,.5)}
+.sheet{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 26px 54px -32px rgba(93,150,220,.45)}
 .cover{position:relative;height:210px;
- background-image:linear-gradient(180deg,rgba(30,20,50,.02),rgba(30,20,50,.42)),url("cover.jpg"),linear-gradient(120deg,#e9b6c8,#c9b6e8 50%,#a9c6e8);
+ background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(230,247,255,.35)),url("cover.jpg"),linear-gradient(120deg,#E6F5FF,#B0D6FF 50%,#89C2FF);
  background-size:cover;background-position:center}
-.cover .cover-title{position:absolute;right:24px;bottom:16px;color:#fff;text-align:right;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cover .cover-title{position:absolute;right:24px;bottom:16px;color:#2B4A75;text-align:right;text-shadow:0 1px 10px rgba(255,255,255,.85)}
 .cover-title b{display:block;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:20px;letter-spacing:.08em}
 .cover-title span{font-size:11px;opacity:.88}
 .sheet-body{padding:30px 34px 36px}
 h2{font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:24px;text-align:center;letter-spacing:.1em;margin:6px 0 22px;font-weight:700;color:var(--text)}
 .lead{margin:0 0 16px;font-size:13.5px}
-.tip{background:#f6e3ea;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#9a6a7c;margin:0 0 26px;line-height:1.8}
+.tip{background:#E0F3FF;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#3B5D86;margin:0 0 26px;line-height:1.8}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center}
-.disclaimer{margin-top:14px;padding:12px 16px;border-radius:10px;background:#faf5f7;border:1px solid var(--border);color:var(--muted);font-size:11.5px;line-height:1.9}
+.disclaimer{margin-top:14px;padding:12px 16px;border-radius:10px;background:#E0F3FF;border:1px solid var(--border);color:var(--muted);font-size:11.5px;line-height:1.9}
 .disclaimer b{display:block;color:var(--text);font-size:12px;margin-bottom:4px;letter-spacing:.06em}
 .disclaimer a{color:var(--accent)}
-.backtop{position:fixed;right:18px;bottom:24px;width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--accent);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);font-size:15px;z-index:9}
+.backtop{position:fixed;right:18px;bottom:24px;width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--accent);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(93,150,220,.45);font-size:15px;z-index:9}
 
 /* ---------- Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 ---------- */
 .ux{font-family:inherit;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
@@ -66,13 +67,72 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
 @media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 .u228{position:relative;width:100%;border-radius:24px;--o:0}
 .u228-gd{display:grid;grid-template-columns:1fr;gap:12px}
-.u228-c{position:relative;display:block;border-radius:18px;padding:1.5px;background:radial-gradient(160px circle at var(--cx) var(--cy),rgba(231,140,171,calc(var(--o) * 1)),rgba(180,150,230,calc(var(--o) * .5)) 40%,transparent 70%),var(--border);text-decoration:none;transition:transform .15s}
+.u228-c{position:relative;display:block;border-radius:18px;padding:1.5px;background:radial-gradient(160px circle at var(--cx) var(--cy),rgba(137,194,255,calc(var(--o) * 1)),rgba(176,214,255,calc(var(--o) * .6)) 40%,transparent 70%),var(--border);text-decoration:none;transition:transform .15s}
 .u228-c:hover{transform:translateY(-1px)}
-.u228-in{position:relative;height:100%;border-radius:16.5px;background:radial-gradient(220px circle at var(--cx) var(--cy),rgba(231,140,171,calc(var(--o) * .13)),transparent 60%),var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.u228-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#faf1f5;box-shadow:inset 0 0 0 1px var(--border);margin-bottom:2px}
+.u228-in{position:relative;height:100%;border-radius:16.5px;background:radial-gradient(220px circle at var(--cx) var(--cy),rgba(137,194,255,calc(var(--o) * .18)),transparent 60%),var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:6px;overflow:visible}
+.u228-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#E6F7FF;box-shadow:inset 0 0 0 1px var(--border);margin-bottom:2px}
 .u228-ic svg{width:16px;height:16px}
 .u228-in b{font-size:16px;font-weight:800;color:var(--text)}
 .u228-desc{font-size:13px;font-weight:600;color:var(--muted);word-break:keep-all;line-height:1.6}
+
+
+/* Lucian UX/UI Prompt #429 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#429 */
+.u429{position:relative;width:100%;margin:10px 4px 2px;--e:cubic-bezier(.2,.8,.2,1)}
+.u429-w{position:relative}
+.u429-f{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:42px;padding:0 8px 0 11px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--border),0 10px 24px -16px rgba(93,150,220,.25);cursor:text;transition:box-shadow .2s var(--e)}
+.u429-f:focus-within,.u429.is-open .u429-f{box-shadow:0 0 0 1.5px var(--accent),0 0 0 4px rgba(135,189,255,.35),0 10px 24px -16px rgba(93,150,220,.25)}
+.u429-f>svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.u429-in{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;outline:none;font-size:13px;font-weight:500;color:var(--text)}
+.u429-in::placeholder{color:var(--muted);opacity:1}
+.u429 .u429-in:focus-visible{outline:none}
+.u429-dd{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;padding:6px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--border),0 22px 44px -18px rgba(93,150,220,.35);transform-origin:50% 0;opacity:0;transform:translateY(-8px) scale(.96);visibility:hidden;transition:opacity .16s var(--e),transform .2s var(--e),visibility 0s linear .2s}
+.u429.is-open .u429-dd{opacity:1;transform:none;visibility:visible;transition:opacity .18s var(--e),transform .5s cubic-bezier(.3,1.4,.5,1),visibility 0s}
+.u429-pill{position:absolute;left:6px;right:6px;top:6px;height:40px;border-radius:10px;background:rgba(43,74,117,.08);transform:translateY(var(--py,0px));opacity:var(--po,0);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.u429-lb{position:relative}
+.u429-o{position:relative;display:flex;align-items:center;gap:9px;height:40px;padding:0 10px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.u429.is-open .u429-o{animation:u429-row .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 35ms)}
+@keyframes u429-row{from{opacity:0;transform:translateY(-6px)}}
+.u429-o[aria-selected="true"]{color:var(--text)}
+.u429-ic{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#E0F3FF;color:var(--muted)}
+.u429-ic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.u429-ic.is-av{border-radius:50%;background:rgba(135,189,255,.25);color:var(--accent);font-size:11px;font-weight:700}
+.u429-t{flex:1;min-width:0;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u429-t mark{background:none;color:var(--text);font-weight:700}
+.u429-m{flex:none;font-size:11px;color:var(--muted)}
+.u429-en{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--border);font-size:11px;color:var(--muted);opacity:0;transform:scale(.6);transition:opacity .15s,transform .35s cubic-bezier(.34,1.7,.5,1)}
+.u429-o[aria-selected="true"] .u429-en{opacity:1;transform:none}
+.u429-no{padding:12px 10px;font-size:13px;color:var(--muted)}
+.u429-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.u429 *{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* Lucian UX/UI Prompt #413 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#413 — adapted as per-card dropdown */
+.mod-head{display:flex;align-items:center;gap:12px}
+.mod-head b{font-size:20px;font-weight:800;color:var(--text);line-height:1.3}
+.u228-c.is-open{z-index:30}
+.u413-tr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:99px;background:var(--card);box-shadow:0 0 0 1px var(--border),0 1px 2px rgba(93,150,220,.25);color:var(--text);cursor:pointer;transition:box-shadow .2s,background-color .2s,transform .2s}
+.u413-tr:hover,.u413-tr[aria-expanded="true"]{background:#E0F3FF}
+.u413-tr:active{transform:scale(.96)}
+.u413-tr svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.u413-tr[aria-expanded="true"] svg{transform:rotate(180deg)}
+.u413-tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.u413-pn{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:25;padding:6px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--border),0 2px 4px -2px rgba(93,150,220,.25),0 26px 50px -18px rgba(93,150,220,.45);transform-origin:0 -10px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transition:opacity .15s ease-in,transform .2s ease-in,visibility 0s .2s}
+.card.is-open .u413-pn{opacity:1;visibility:visible;transform:none;transition:opacity .2s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.25,1.45,.45,1),visibility 0s}
+.u413-hl{position:absolute;left:6px;right:6px;top:0;height:52px;border-radius:12px;background:#E0F3FF;opacity:0;transform:translateY(var(--hy,6px));transition:transform .4s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+.u413-pn.is-hl .u413-hl{opacity:1}
+.u413-ls{position:relative;margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.u413-it{display:flex;align-items:flex-start;gap:12px;min-height:52px;padding:10px;border-radius:12px;color:var(--text);text-decoration:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.card.is-open .u413-it{opacity:1;transform:none;transition:opacity .3s cubic-bezier(.2,.8,.2,1) calc(60ms + var(--i) * 35ms),transform .5s cubic-bezier(.3,1.4,.5,1) calc(60ms + var(--i) * 35ms)}
+.u413-it:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.u413-ic{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--c1);color:var(--c2);transition:transform .45s cubic-bezier(.34,1.45,.64,1)}
+.u413-it:hover .u413-ic{transform:scale(1.08) rotate(-4deg)}
+.u413-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.u413-it span:last-child{min-width:0;text-align:left}
+.u413-it b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em}
+.u413-it small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.u413-c1{--c1:#E6F7FF;--c2:#4F8EDB}
+.u413-c2{--c1:#E0F3FF;--c2:#87BDFF}
+a.u413-it:hover{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.u413-pn,.u413-it,.u413-hl,.u413-tr svg{transition:none!important}}
 
 @media (max-width:900px){
  .layout{grid-template-columns:1fr;margin-top:-60px}
@@ -95,7 +155,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
   <div class="hero-inner">
     <span class="badge">lorrain.qqc.me</span>
     <h1>Lorrain</h1>
-    <p class="sub">我做的两个小 Mod，放在这里方便下载和查看。</p>
+    <p class="sub">晚安好梦~</p>
   </div>
 </header>
 
@@ -103,32 +163,35 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
   <aside class="side">
     <div class="intro">
       <h3>从哪里开始</h3>
-      <p>欢迎来到我的小站。<br>这里放着米塔舒适 Mod 和星露谷运气计算 Mod。</p>
+      <p>欢迎来到我的小站。</p>
     </div>
     <nav class="side-nav" aria-label="站点导航">
       <a href="#top"><span class="dot">⌂</span>首页</a>
       <a href="#mods"><span class="dot">▤</span>Mod</a>
       <a href="#about"><span class="dot">♡</span>关于</a>
-      <div class="side-search"><span style="color:var(--accent)">⌕</span><input id="sideSearch" type="search" placeholder="搜索 Mod…" aria-label="搜索 Mod"></div>
+      <div class="ux u429">
+        <div class="u429-w">
+          <label class="u429-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg><input class="u429-in" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="搜索站点" placeholder="搜索 Mod / 页面…" autocomplete="off" spellcheck="false"></label>
+          <div class="u429-dd"><i class="u429-pill" aria-hidden="true"></i><div class="u429-lb" role="listbox"></div></div>
+        </div>
+        <p class="u429-live" role="status"></p>
+      </div>
     </nav>
   </aside>
 
   <main class="sheet">
     <div class="cover"><div class="cover-title"><b>Lorrain · 个人主页</b><span>lorrain.qqc.me</span></div></div>
     <div class="sheet-body">
-      <h2 id="about">我做的 Mod</h2>
+      <h2 id="about">内容分享</h2>
       <p class="lead">这两个是我做的小 Mod，放在这里方便下载和查看。</p>
-      <p class="tip">目前在折腾：米塔舒适 Mod（MiSide 单机舒适 Mod）与星露谷运气计算 Mod。以后有新东西也会更新到这里。</p>
+      <p class="tip">米塔舒适Mod已完善，星露谷运气推算还在研究！</p>
 
-      <section id="mods" class="ux u228" aria-label="Mod 列表"><div class="u228-gd" role="list">
-        <div class="u228-c card" role="listitem"><div class="u228-in"><span class="u228-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19l7-14 7 14-7-3z" fill="#e58aa8"/></svg></span><b>米塔舒适 Mod</b><span class="u228-desc">MiSide 单机舒适 Mod（BepInEx / IL2CPP）：恐怖模型替换为白模、危险目标红框、指定音效静音、场景提亮</span></div></div>
-        <div class="u228-c card" role="listitem"><div class="u228-in"><span class="u228-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14l4-4 4 4 8-8M14 6h6v6" stroke="#c9a3c8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>星露谷运气计算 Mod</b><span class="u228-desc">星露谷 1.6 用步数推算每日运气，不改存档；面板显示今日运气、明日运气与明日天气</span></div></div>
-      </div></section>
+      <section id="mods" class="ux u228" aria-label="Mod 列表"><div class="u228-gd" role="list"><article class="u228-c card" role="listitem"><div class="u228-in"><div class="mod-head"><button class="u413-tr" type="button" aria-expanded="false" aria-label="展开介绍"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.8 6 4.8l3 3"></path></svg></button><b>米塔舒适 Mod</b></div><div class="u413-pn" role="region"><span class="u413-hl" aria-hidden="true"></span><ul class="u413-ls"><li><div class="u413-it" style="--i:0"><span class="u413-ic u413-c1" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.8h6L13.5 6v9.2h-9z"></path><path d="M10.3 3v3.2h3.1M6.8 9.2h4.4M6.8 11.9h2.8"></path></svg></span><span><b>介绍</b><small class="u228-desc">MiSide 单机舒适 Mod（BepInEx / IL2CPP）：恐怖模型替换为白模、危险目标红框、指定音效静音、场景提亮</small></span></div></li><li><div class="u413-it" style="--i:1"><span class="u413-ic u413-c2" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 14.5h12"></path></svg></span><span><b>下载链接</b><small>暂无下载链接</small></span></div></li></ul></div></div></article><article class="u228-c card" role="listitem"><div class="u228-in"><div class="mod-head"><button class="u413-tr" type="button" aria-expanded="false" aria-label="展开介绍"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.8 6 4.8l3 3"></path></svg></button><b>星露谷运气计算 Mod</b></div><div class="u413-pn" role="region"><span class="u413-hl" aria-hidden="true"></span><ul class="u413-ls"><li><div class="u413-it" style="--i:0"><span class="u413-ic u413-c1" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.8h6L13.5 6v9.2h-9z"></path><path d="M10.3 3v3.2h3.1M6.8 9.2h4.4M6.8 11.9h2.8"></path></svg></span><span><b>介绍</b><small class="u228-desc">星露谷 1.6 用步数推算每日运气，不改存档；面板显示今日运气、明日运气与明日天气</small></span></div></li><li><div class="u413-it" style="--i:1"><span class="u413-ic u413-c2" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 14.5h12"></path></svg></span><span><b>下载链接</b><small>暂无下载链接</small></span></div></li></ul></div></div></article></div></section>
 
       <footer>© 2026 Lorrain · lorrain.qqc.me</footer>
       <div class="disclaimer">
         <b>免责声明</b>
-        本站为个人非营利分享站，与 MiSide、星露谷物语等游戏及其开发商、发行商无关，相关名称与版权归原权利人所有。站内 Mod 仅供学习、交流与个人娱乐使用，请支持正版游戏；使用 Mod 可能带来风险，请自行评估并备份存档，本站不对使用后果承担责任。素材（含背景、封面图片）均来自网络，如有侵权请联系删除：<a href="https://github.com/Lorrain233" target="_blank" rel="noopener">github.com/Lorrain233</a>。
+        <span class="disclaimer-text">本站为个人非营利分享站，与 MiSide、星露谷物语等游戏及其开发商、发行商无关，相关名称与版权归原权利人所有。站内 Mod 仅供学习、交流与个人娱乐使用，请支持正版游戏；使用 Mod 可能带来风险，请自行评估并备份存档，本站不对使用后果承担责任。素材（含背景、封面图片）均来自网络，如有侵权请联系删除：</span><a href="https://github.com/Lorrain233" target="_blank" rel="noopener">641992059@qq.com</a>。
       </div>
     </div>
   </main>
@@ -137,30 +200,131 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
 <a class="backtop" href="#top" aria-label="返回顶部">↑</a>
 
 <script>
+/* Lucian UX/UI Prompt #429 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#429 */
+(function () {
+  var root = document.querySelector('.u429');
+  if (!root) return;
+  var q = function (s) { return root.querySelector(s); };
+  var input = q('.u429-in'), pill = q('.u429-pill'), lb = q('.u429-lb'), live = q('.u429-live');
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  var uid = 'u429' + Math.random().toString(36).slice(2, 7);
+  lb.id = uid + 'lb'; input.setAttribute('aria-controls', lb.id);
+  var T = { none: '没有找到结果', count: '{n} 个结果' };
+  var P = { doc: '<path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', project: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8v8M12 8v5M15.5 8v3"/>', job: '<rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>' };
+  var DATA = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.card'), function (c) {
+    var t = c.querySelector('b'); if (!t) return;
+    DATA.push({ type: 'project', title: t.textContent.trim(), meta: 'Mod', href: c.getAttribute('href') || '#mods' });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.side-nav a[href^="#"]'), function (a) {
+    DATA.push({ type: 'doc', title: a.textContent.replace(/[⌂▤♡]/g, '').trim(), meta: '页面', href: a.getAttribute('href') });
+  });
+  var list = [], act = -1;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hl(s, t) { var i = s.toLowerCase().indexOf(t); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + t.length)) + '</mark>' + esc(s.slice(i + t.length)); }
+  function setOpen(v) { root.classList.toggle('is-open', v); input.setAttribute('aria-expanded', v ? 'true' : 'false'); if (!v) input.removeAttribute('aria-activedescendant'); }
+  function render() {
+    var t = input.value.trim().toLowerCase();
+    if (!t) { list = []; setOpen(false); return; }
+    list = DATA.filter(function (d) { return d.title.toLowerCase().indexOf(t) >= 0 || d.meta.toLowerCase().indexOf(t) >= 0; })
+      .sort(function (a, b) { return (a.title.toLowerCase().indexOf(t) === 0 ? 0 : 1) - (b.title.toLowerCase().indexOf(t) === 0 ? 0 : 1); }).slice(0, 4);
+    lb.innerHTML = list.length ? list.map(function (d, i) {
+      var ic = '<span class="u429-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + P[d.type] + '</svg></span>';
+      return '<div class="u429-o" role="option" id="' + uid + i + '" aria-selected="false" style="--i:' + i + '">' + ic + '<span class="u429-t">' + hl(d.title, t) + '</span><span class="u429-m">' + esc(d.meta) + '</span><span class="u429-en" aria-hidden="true">↵</span></div>';
+    }).join('') : '<div class="u429-no">' + T.none + '</div>';
+    var was = root.classList.contains('is-open');
+    setOpen(true);
+    if (!was) Array.prototype.forEach.call(lb.children, function (o) { o.style.animation = 'none'; void o.offsetWidth; o.style.animation = ''; });
+    act = list.length ? 0 : -1;
+    paint(true);
+    live.textContent = list.length ? T.count.replace('{n}', list.length) : T.none;
+  }
+  function paint(jump) {
+    Array.prototype.forEach.call(lb.querySelectorAll('.u429-o'), function (o, i) { o.setAttribute('aria-selected', i === act ? 'true' : 'false'); });
+    if (jump) { pill.style.transition = 'none'; void pill.offsetWidth; }
+    pill.style.setProperty('--py', (Math.max(0, act) * 40) + 'px');
+    pill.style.setProperty('--po', act >= 0 ? 1 : 0);
+    if (jump) { void pill.offsetWidth; pill.style.transition = ''; }
+    if (act >= 0) input.setAttribute('aria-activedescendant', uid + act); else input.removeAttribute('aria-activedescendant');
+  }
+  function go(d) {
+    if (d.href.charAt(0) === '#') { var t = document.querySelector(d.href); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else location.href = d.href;
+  }
+  function choose(i) { var d = list[i]; if (!d) return; input.value = d.title; setOpen(false); live.textContent = d.title; go(d); }
+  input.addEventListener('input', render);
+  input.addEventListener('click', function () { if (!root.classList.contains('is-open') && input.value.trim()) render(); });
+  input.addEventListener('keydown', function (e) {
+    var open = root.classList.contains('is-open');
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && list.length) {
+      e.preventDefault();
+      if (!open) { render(); return; }
+      act = (act + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length;
+      paint(false);
+    } else if (e.key === 'Enter' && open && act >= 0) { e.preventDefault(); choose(act); }
+    else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
+  });
+  q('.u429-dd').addEventListener('mousedown', function (e) { e.preventDefault(); });
+  lb.addEventListener('pointermove', function (e) {
+    var o = e.target.closest('.u429-o');
+    if (!o) return;
+    var i = Array.prototype.indexOf.call(lb.children, o);
+    if (i !== act) { act = i; paint(false); }
+  });
+  lb.addEventListener('click', function (e) { var o = e.target.closest('.u429-o'); if (o) choose(Array.prototype.indexOf.call(lb.children, o)); });
+  root.addEventListener('focusout', function (e) { if (e.relatedTarget && !root.contains(e.relatedTarget)) setOpen(false); });
+  render();
+})();
+</script>
+<script>
+/* Lucian UX/UI Prompt #413 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#413 */
+(function(){
+  var cards = document.querySelectorAll('.card');
+  Array.prototype.forEach.call(cards, function(card){
+    var tr = card.querySelector('.u413-tr');
+    var pn = card.querySelector('.u413-pn');
+    if (!tr || !pn || tr.dataset.bound) return;
+    tr.dataset.bound = '1';
+    var hl = pn.querySelector('.u413-hl');
+    var items = Array.prototype.slice.call(pn.querySelectorAll('.u413-it'));
+    var uid = 'u413-' + Math.random().toString(36).slice(2, 7);
+    pn.id = uid; tr.setAttribute('aria-controls', uid);
+    function set(v){
+      card.classList.toggle('is-open', v);
+      tr.setAttribute('aria-expanded', String(v));
+      pn.inert = !v;
+    }
+    pn.inert = true;
+    tr.addEventListener('click', function(e){ e.stopPropagation(); set(!card.classList.contains('is-open')); });
+    tr.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+    items.forEach(function(it){
+      it.addEventListener('pointerenter', function(){
+        if (hl) { hl.style.setProperty('--hy', it.offsetTop + 'px'); hl.style.height = it.offsetHeight + 'px'; }
+        pn.classList.add('is-hl');
+      });
+    });
+    pn.addEventListener('pointerleave', function(){ pn.classList.remove('is-hl'); });
+    document.addEventListener('pointerdown', function(e){
+      if (!card.contains(e.target)) set(false);
+    }, true);
+  });
+})();
+</script>
+<script>
 /* 飘雪（装饰） */
 (function(){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var box = document.querySelector('.snow'); if (!box) return;
-  for (var i = 0; i < 22; i++) {
+  for (var i = 0; i < 48; i++) {
     var s = document.createElement('i');
-    var size = (Math.random() * 3 + 2).toFixed(1);
+    var size = (Math.random() * 9 + 5).toFixed(1);
     s.style.left = (Math.random() * 100).toFixed(1) + '%';
     s.style.width = size + 'px'; s.style.height = size + 'px';
-    s.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
-    s.style.animationDuration = (Math.random() * 8 + 7).toFixed(1) + 's';
+    s.style.opacity = (Math.random() * 0.35 + 0.6).toFixed(2);
+    s.style.animationDuration = (Math.random() * 6 + 6).toFixed(1) + 's';
     s.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
     box.appendChild(s);
   }
-})();
-/* 搜索过滤 Mod 卡片 */
-(function(){
-  var input = document.getElementById('sideSearch'); if (!input) return;
-  input.addEventListener('input', function(){
-    var q = input.value.trim().toLowerCase();
-    Array.prototype.forEach.call(document.querySelectorAll('.u228-c'), function(el){
-      el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
-    });
-  });
 })();
 /* Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 */
 (function(){
@@ -194,5 +358,5 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
   apply();
 })();
 </script>
-</body>
-</html>
+
+</body></html>
