@@ -437,7 +437,7 @@ footer{font-size:13.5px}
     s.style.width = size + 'px'; s.style.height = size + 'px';
     s.style.opacity = (Math.random() * 0.35 + 0.6).toFixed(2);
     box.appendChild(s);
-    flakes.push({ el: s, x: Math.random() * W, y: Math.random() * H, vy: 22 + Math.random() * 26, vx: (Math.random() - 0.5) * 8, ph: Math.random() * 6.28, sw: 6 + Math.random() * 10 });
+    flakes.push({ el: s, x: Math.random() * W, y: Math.random() * H, dur: 6 + Math.random() * 6, vx: (Math.random() - 0.5) * 8, ph: Math.random() * 6.28, sw: 6 + Math.random() * 10 });
   }
   window.addEventListener('resize', function(){ W = window.innerWidth; H = window.innerHeight; });
   window.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; }, { passive: true });
@@ -447,7 +447,7 @@ footer{font-size:13.5px}
     var dt = Math.min(0.05, (t - last) / 1000); last = t;
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.y += f.vy * dt;
+      f.y += (H + 40) / f.dur * dt;
       f.x += f.vx * dt + Math.sin(f.ph + t / 900) * f.sw * dt;
       var dx = f.x - mx, dy = f.y - my, d2 = dx * dx + dy * dy;
       if (d2 < R * R && d2 > 0.01) {
