@@ -2,9 +2,10 @@
 <html lang="zh-CN" style="--bg: #E6F7FF; --card: #E6F5FF; --border: #B0D6FF; --text: #2B4A75; --muted: #5E7FA8; --accent: #4F8EDB;"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- site-rev: 413 -->
+<!-- site-rev: 431 -->
 <title>Lorrain · 个人主页</title>
 <style>
+@font-face{font-family:"YouRan";src:url("youren.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{color-scheme:light;--bg:#E6F7FF;--card:#E6F5FF;--border:#B0D6FF;--text:#2B4A75;--muted:#5E7FA8;--accent:#4F8EDB;}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -17,24 +18,25 @@ a{color:inherit;text-decoration:none}
  background-size:cover,cover,cover;background-position:center,center,center;background-repeat:no-repeat;}
 .hero::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:8%;background:var(--bg);pointer-events:none;z-index:1}
 .topnav{position:relative;display:flex;align-items:center;gap:26px;padding:18px 32px;color:#2B4A75;font-size:13px;letter-spacing:.04em;z-index:5}
-.topnav .brand{font-weight:700;font-size:15px;letter-spacing:.12em;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif}
+.topnav .brand{font-weight:700;font-size:15px;letter-spacing:.12em;font-family:"YouRan","Noto Serif SC","Source Han Serif SC","STSong",serif}
 .topnav .links{display:flex;gap:24px;opacity:.92}
 .topnav .links a:hover{opacity:.75}
 .topnav .spacer{flex:1}
 .topnav .search-ico{width:28px;height:28px;border-radius:50%;border:1px solid rgba(43,74,117,.35);display:grid;place-items:center;font-size:12px}
-.hero-inner{position:relative;z-index:2;margin:13vw auto 0;text-align:center;color:#2B4A75;padding:0 24px 40px}
-.badge{display:inline-block;padding:3px 12px;border:1px solid var(--border);border-radius:999px;background:rgba(230,245,255,.65);font-size:11px;letter-spacing:.14em;color:#2B4A75;margin-bottom:16px}
-h1{font-family:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:.2em;margin:0 0 14px;text-shadow:2px 2px 0 rgba(255,255,255,.95),-2px 2px 0 rgba(255,255,255,.95),2px -2px 0 rgba(255,255,255,.95),-2px -2px 0 rgba(255,255,255,.95),2px 0 0 rgba(255,255,255,.95),-2px 0 0 rgba(255,255,255,.95),0 2px 0 rgba(255,255,255,.95),0 -2px 0 rgba(255,255,255,.95),0 3px 18px rgba(230,247,255,.9)}
+.hero-inner{position:relative;z-index:2;margin-top:auto;margin-bottom:0;text-align:center;color:#2B4A75;padding:0 24px calc(45vw + 48px)}
+h1{font-family:"YouRan","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:.2em;line-height:1.2;margin:0 0 8px;text-shadow:2px 2px 0 rgba(255,255,255,.95),-2px 2px 0 rgba(255,255,255,.95),2px -2px 0 rgba(255,255,255,.95),-2px -2px 0 rgba(255,255,255,.95),2px 0 0 rgba(255,255,255,.95),-2px 0 0 rgba(255,255,255,.95),0 2px 0 rgba(255,255,255,.95),0 -2px 0 rgba(255,255,255,.95),0 3px 18px rgba(230,247,255,.9)}
 .sub{font-size:13px;letter-spacing:.24em;color:#2B4A75;margin:0;text-shadow:1.2px 1.2px 0 rgba(255,255,255,.95),-1.2px 1.2px 0 rgba(255,255,255,.95),1.2px -1.2px 0 rgba(255,255,255,.95),-1.2px -1.2px 0 rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8)}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-10px;border-radius:50%;background:rgba(255,255,255,.8);animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh);opacity:0}}
 
 /* ---------- 主体布局 ---------- */
-.layout{position:relative;max-width:1180px;margin:min(-84px,-40.5vw) auto 0;padding:0 24px 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start;z-index:2}
-.side{display:grid;gap:16px;position:sticky;top:20px}
+.layout{position:relative;max-width:1180px;margin:min(-84px,-45vw) auto 0;padding:0 24px 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;align-items:start;z-index:2}
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:sticky;top:20px;min-width:0}
+.side>*{min-width:0;max-width:100%}
+.intro p,.intro h3{overflow-wrap:anywhere}
 .intro{border-radius:14px;padding:22px 20px;color:#1F3F6B;background:linear-gradient(160deg,#B0D6FF,#89C2FF);box-shadow:0 16px 32px -18px rgba(93,150,220,.55)}
-.intro h3{margin:0 0 8px;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:18px;font-weight:600;letter-spacing:.1em}
+.intro h3{margin:0 0 8px;font-family:"YouRan","Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:18px;font-weight:600;letter-spacing:.1em}
 .intro p{margin:0;font-size:12px;line-height:1.9;color:rgba(31,63,107,.85)}
 .side-nav{background:var(--card);border-radius:14px;padding:12px 10px;box-shadow:0 16px 34px -22px rgba(93,150,220,.4)}
 .side-nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13px}
@@ -49,10 +51,10 @@ h1{font-family:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;fon
  background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(230,247,255,.35)),url("cover.jpg"),linear-gradient(120deg,#E6F5FF,#B0D6FF 50%,#89C2FF);
  background-size:cover;background-position:center}
 .cover .cover-title{position:absolute;right:24px;bottom:16px;color:#2B4A75;text-align:right;text-shadow:0 1px 10px rgba(255,255,255,.85)}
-.cover-title b{display:block;font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:20px;letter-spacing:.08em}
+.cover-title b{display:block;font-family:"YouRan","Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:20px;letter-spacing:.08em}
 .cover-title span{font-size:11px;opacity:.88}
 .sheet-body{padding:30px 34px 36px}
-h2{font-family:"Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:24px;text-align:center;letter-spacing:.1em;margin:6px 0 22px;font-weight:700;color:var(--text)}
+h2{font-family:"YouRan","Noto Serif SC","Source Han Serif SC","STSong",serif;font-size:24px;text-align:center;letter-spacing:.1em;margin:6px 0 22px;font-weight:700;color:var(--text)}
 .lead{margin:0 0 16px;font-size:13.5px}
 .tip{background:#E0F3FF;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#3B5D86;margin:0 0 26px;line-height:1.8}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;text-align:center}
@@ -74,6 +76,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
 .u228-ic svg{width:16px;height:16px}
 .u228-in b{font-size:16px;font-weight:800;color:var(--text)}
 .u228-desc{font-size:13px;font-weight:600;color:var(--muted);word-break:keep-all;line-height:1.6}
+.sub,p.lead,p.tip,.intro p,.disclaimer-text,.u228-desc{white-space:pre-line}
 
 
 /* Lucian UX/UI Prompt #429 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#429 */
@@ -129,17 +132,107 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--border);color
 .u413-it span:last-child{min-width:0;text-align:left}
 .u413-it b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em}
 .u413-it small{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.dl-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(230,247,255,.92),rgba(224,243,255,.82));border:1px solid #B0D6FF;color:#2B4A75;text-decoration:none;box-shadow:0 10px 22px -16px rgba(79,142,219,.55);opacity:0;transform:translateY(-4px);transition:opacity .3s cubic-bezier(.2,.8,.2,1) calc(60ms + var(--i,0) * 35ms),transform .5s cubic-bezier(.3,1.4,.5,1) calc(60ms + var(--i,0) * 35ms),box-shadow .2s ease,border-color .2s ease}
+.card.is-open .dl-row{opacity:1;transform:none}
+a.dl-row:hover{transform:translateY(-2px);border-color:#89C2FF;box-shadow:0 16px 28px -16px rgba(79,142,219,.75)}
+.dl-ic{width:44px;height:44px;border-radius:12px;background:#E6F7FF;border:1px solid #B0D6FF;color:#4F8EDB;display:grid;place-items:center;flex:none}
+.dl-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.dl-info b{display:block;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;font-weight:700;line-height:1.35;color:#2B4A75;overflow-wrap:anywhere}
+.dl-info small{display:block;font-size:12.5px;color:#5E7FA8;line-height:1.4}
+.dl-btn{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 6px;border-radius:999px;background:linear-gradient(145deg,#E6F7FF,#B0D6FF 55%,#89C2FF);border:1px solid #89C2FF;color:#2B4A75;font-size:15px;font-weight:700;box-shadow:0 8px 18px -10px rgba(79,142,219,.8);transition:transform .18s ease,box-shadow .18s ease}
+a.dl-row:hover .dl-btn{transform:scale(1.04);box-shadow:0 12px 22px -10px rgba(79,142,219,.95)}
+.dl-arrow{width:32px;height:32px;border-radius:50%;background:#4F8EDB;color:#fff;display:grid;place-items:center;flex:none}
+.dl-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.dl-row{gap:8px;padding:8px 10px}.dl-ic{width:38px;height:38px;border-radius:10px}.dl-ic svg{width:19px;height:19px}.dl-info b{font-size:13px}.dl-info small{font-size:11.5px}.dl-btn{height:38px;padding:0 12px 0 4px;font-size:13px;gap:6px}.dl-arrow{width:28px;height:28px}.dl-arrow svg{width:14px;height:14px}}
 .u413-c1{--c1:#E6F7FF;--c2:#4F8EDB}
 .u413-c2{--c1:#E0F3FF;--c2:#87BDFF}
 a.u413-it:hover{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.u413-pn,.u413-it,.u413-hl,.u413-tr svg{transition:none!important}}
 
+/* ---------- 玻璃音乐播放器 ---------- */
+.music{position:relative;border-radius:20px;padding:17px 16px 13px;color:#2B4A75;background:radial-gradient(130% 120% at 18% 10%,rgba(137,194,255,.5),transparent 55%),radial-gradient(110% 130% at 88% 90%,rgba(176,214,255,.5),transparent 60%),linear-gradient(140deg,rgba(230,245,255,.82),rgba(230,247,255,.68));border:1px solid rgba(176,214,255,.95);box-shadow:0 18px 38px -20px rgba(79,142,219,.55),inset 0 1px 0 rgba(255,255,255,.92),inset 0 0 0 1px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.music:hover{transform:translateY(-2px);box-shadow:0 24px 44px -20px rgba(79,142,219,.65),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5)}
+.music::before{content:'';position:absolute;inset:-40%;background:radial-gradient(38% 34% at 30% 35%,rgba(135,189,255,.5),transparent 70%),radial-gradient(36% 36% at 72% 68%,rgba(176,214,255,.55),transparent 70%);filter:blur(18px);pointer-events:none;animation:musicGlow 9s ease-in-out infinite alternate}
+.music::after{content:'';position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);pointer-events:none}
+.music>*{position:relative;z-index:1}
+@keyframes musicGlow{from{transform:translate(-3%,-2%) rotate(0deg)}to{transform:translate(3%,2%) rotate(8deg)}}
+.music-head{display:flex;align-items:center;gap:10px}
+.music-cover{width:54px;height:54px;border-radius:13px;object-fit:cover;object-position:50% 16%;flex:none;box-shadow:0 8px 18px -8px rgba(79,142,219,.6),0 0 0 1px rgba(255,255,255,.7);transition:transform .3s ease}
+.music:hover .music-cover{transform:scale(1.04) rotate(-1.5deg)}
+.music-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;line-height:1.25;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.music-title{display:flex;align-items:center;gap:5px;min-width:0}
+.music-title b{font-size:19px;font-weight:700;color:#2B4A75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.music-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
+.music-eq i{display:block;width:2.5px;height:100%;border-radius:2px;background:linear-gradient(180deg,#89C2FF,#4F8EDB);transform-origin:bottom;transform:scaleY(.45);opacity:.55}
+.music.is-playing .music-eq i{opacity:1;animation:musicEq .8s ease-in-out infinite alternate}
+.music.is-playing .music-eq i:nth-child(2){animation-duration:.55s;animation-delay:-.2s}
+.music.is-playing .music-eq i:nth-child(3){animation-duration:.95s;animation-delay:-.4s}
+@keyframes musicEq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.music-meta > span{font-size:14.5px;color:#5E7FA8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-play{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(145deg,#89C2FF,#4F8EDB);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 8px 20px -8px rgba(79,142,219,.8);transition:transform .2s ease,box-shadow .25s ease}
+.music-play::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(79,142,219,.45);opacity:0;transform:scale(.9);transition:opacity .25s ease,transform .25s ease}
+.music-play:hover{transform:scale(1.08);box-shadow:0 10px 24px -8px rgba(79,142,219,.75),0 0 0 4px rgba(137,194,255,.32)}
+.music-play:hover::after{opacity:1;transform:scale(1)}
+.music-play:active{transform:scale(.94)}
+.music-play svg{width:18px;height:18px;fill:currentColor}
+.music-play .ic-pause{display:none}
+.music.is-playing .ic-play{display:none}
+.music.is-playing .ic-pause{display:block}
+.music-bar{margin-top:15px}
+.music-seek{display:block;width:100%;height:4px;margin:0;-webkit-appearance:none;appearance:none;border-radius:99px;background:linear-gradient(to right,#4F8EDB var(--p,0%),rgba(43,74,117,.2) var(--p,0%));outline:none;cursor:pointer}
+.music-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#4F8EDB;box-shadow:0 0 0 3px rgba(79,142,219,.25);opacity:0;transition:opacity .15s}
+.music:hover .music-seek::-webkit-slider-thumb,.music-seek:focus-visible::-webkit-slider-thumb{opacity:1}
+.music-seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#4F8EDB}
+.music-time{display:flex;justify-content:space-between;margin-top:9px;font-size:12.5px;color:#5E7FA8;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.music-hint{display:none;margin:6px 0 0;font-size:12px;color:#5E7FA8;text-align:center;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.music.is-blocked .music-hint{display:block}
+@media (prefers-reduced-motion:reduce){.music::before,.music-eq i{animation:none!important}.music,.music-cover,.music-play,.music-play::after{transition:none}}
+
+/* ---------- 字号（常规正文 + 悠然标题） ---------- */
+body{font-size:16px}
+.topnav{font-size:15px}
+.topnav .brand{font-size:17px}
+h1{font-size:clamp(38px,5.4vw,58px)}
+.sub{font-size:15px}
+.intro h3{font-size:21px}
+.intro p{font-size:14px}
+.side-nav a{font-size:15px}
+.side-search input{font-size:13.5px}
+.cover-title b{font-size:23px}
+.cover-title span{font-size:12.5px}
+h2{font-size:28px}
+.lead{font-size:15.5px}
+.tip{font-size:14.5px}
+.u228-desc{font-size:15px}
+.mod-head b{font-size:23px}
+.u413-it b{font-size:15px}
+.u413-it small{font-size:14.5px}
+.u429-in{font-size:14.5px}
+.u429-t{font-size:14.5px}
+.u429-m{font-size:12.5px}
+.u429-no{font-size:14.5px}
+footer{font-size:13.5px}
+.disclaimer{font-size:13px}
+.disclaimer b{font-size:13.5px}
+
 @media (max-width:900px){
- .layout{grid-template-columns:1fr;margin-top:-60px}
- .side{display:none}
- .topnav{padding:14px 18px;gap:16px}
- .topnav .links{gap:16px}
- .sheet-body{padding:24px 20px 28px}
+ .hero{min-height:0;aspect-ratio:auto;height:auto}
+ .hero-inner{margin:24px auto 0;padding:0 18px 100px}
+ .topnav{padding:12px 16px;gap:12px;font-size:14px}
+ .topnav .brand{font-size:17px}
+ .topnav .links{gap:14px}
+ .layout{grid-template-columns:minmax(0,1fr);margin-top:-36px;padding:0 14px 48px;gap:16px}
+ .side{display:grid;position:static;gap:14px}
+ .side-nav{display:none}
+ .sheet-body{padding:22px 18px 26px}
+ .cover{height:170px}
+ .backtop{right:12px;bottom:14px}
+}
+@media (max-width:480px){
+ .topnav{flex-wrap:wrap;gap:8px 12px}
+ .hero-inner{margin-top:16px;padding-bottom:92px}
+ h1{letter-spacing:.14em}
 }
 </style>
 </head>
@@ -153,7 +246,6 @@ a.u413-it:hover{text-decoration:none}
     <a class="search-ico" href="#mods" aria-label="跳到 Mod">⌕</a>
   </nav>
   <div class="hero-inner">
-    <span class="badge">lorrain.qqc.me</span>
     <h1>Lorrain</h1>
     <p class="sub">晚安好梦~</p>
   </div>
@@ -163,7 +255,19 @@ a.u413-it:hover{text-decoration:none}
   <aside class="side">
     <div class="intro">
       <h3>从哪里开始</h3>
-      <p>欢迎来到我的小站。</p>
+      <p>欢迎来到我的小站。
+交流群：729265655</p>
+    </div>
+    <div class="music" aria-label="音乐播放器">
+      <audio src="Wishing.mp3" preload="auto" loop></audio>
+      <div class="music-head">
+        <img class="music-cover" src="music-cover.jpg" alt="Wishing">
+        <div class="music-meta"><div class="music-title"><b>Wishing</b><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span></div><span>洛兰</span></div>
+        <button class="music-play" type="button" aria-label="播放 Wishing" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.2v13.6L19 12z"/><path class="ic-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+      </div>
+      <div class="music-bar"><input class="music-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度"></div>
+      <div class="music-time"><span class="music-cur">0:00</span><span class="music-rem">-0:00</span></div>
+      <p class="music-hint">点一下页面或播放器即可播放</p>
     </div>
     <nav class="side-nav" aria-label="站点导航">
       <a href="#top"><span class="dot">⌂</span>首页</a>
@@ -183,10 +287,11 @@ a.u413-it:hover{text-decoration:none}
     <div class="cover"><div class="cover-title"><b>Lorrain · 个人主页</b><span>lorrain.qqc.me</span></div></div>
     <div class="sheet-body">
       <h2 id="about">内容分享</h2>
-      <p class="lead">这两个是我做的小 Mod，放在这里方便下载和查看。</p>
+      <p class="lead">这两个是我做的小 Mod，放在这里方便下载和查看。
+解压密码:Lorrain233</p>
       <p class="tip">米塔舒适Mod已完善，星露谷运气推算还在研究！</p>
 
-      <section id="mods" class="ux u228" aria-label="Mod 列表"><div class="u228-gd" role="list"><article class="u228-c card" role="listitem"><div class="u228-in"><div class="mod-head"><button class="u413-tr" type="button" aria-expanded="false" aria-label="展开介绍"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.8 6 4.8l3 3"></path></svg></button><b>米塔舒适 Mod</b></div><div class="u413-pn" role="region"><span class="u413-hl" aria-hidden="true"></span><ul class="u413-ls"><li><div class="u413-it" style="--i:0"><span class="u413-ic u413-c1" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.8h6L13.5 6v9.2h-9z"></path><path d="M10.3 3v3.2h3.1M6.8 9.2h4.4M6.8 11.9h2.8"></path></svg></span><span><b>介绍</b><small class="u228-desc">MiSide 单机舒适 Mod（BepInEx / IL2CPP）：恐怖模型替换为白模、危险目标红框、指定音效静音、场景提亮</small></span></div></li><li><div class="u413-it" style="--i:1"><span class="u413-ic u413-c2" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 14.5h12"></path></svg></span><span><b>下载链接</b><small>暂无下载链接</small></span></div></li></ul></div></div></article><article class="u228-c card" role="listitem"><div class="u228-in"><div class="mod-head"><button class="u413-tr" type="button" aria-expanded="false" aria-label="展开介绍"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.8 6 4.8l3 3"></path></svg></button><b>星露谷运气计算 Mod</b></div><div class="u413-pn" role="region"><span class="u413-hl" aria-hidden="true"></span><ul class="u413-ls"><li><div class="u413-it" style="--i:0"><span class="u413-ic u413-c1" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.8h6L13.5 6v9.2h-9z"></path><path d="M10.3 3v3.2h3.1M6.8 9.2h4.4M6.8 11.9h2.8"></path></svg></span><span><b>介绍</b><small class="u228-desc">星露谷 1.6 用步数推算每日运气，不改存档；面板显示今日运气、明日运气与明日天气</small></span></div></li><li><div class="u413-it" style="--i:1"><span class="u413-ic u413-c2" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2.5v9M5.5 8 9 11.5 12.5 8M3 14.5h12"></path></svg></span><span><b>下载链接</b><small>暂无下载链接</small></span></div></li></ul></div></div></article></div></section>
+      <section id="mods" class="ux u228" aria-label="Mod 列表"><div class="u228-gd" role="list"><article class="u228-c card" role="listitem"><div class="u228-in"><div class="mod-head"><button class="u413-tr" type="button" aria-expanded="false" aria-label="展开介绍"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.8 6 4.8l3 3"></path></svg></button><b>米塔舒适 Mod</b></div><div class="u413-pn" role="region"><span class="u413-hl" aria-hidden="true"></span><ul class="u413-ls"><li><div class="u413-it" style="--i:0"><span class="u413-ic u413-c1" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.8h6L13.5 6v9.2h-9z"></path><path d="M10.3 3v3.2h3.1M6.8 9.2h4.4M6.8 11.9h2.8"></path></svg></span><span><b>介绍</b><small class="u228-desc">MiSide 单机舒适 Mod（BepInEx / IL2CPP）：恐怖模型替换为白模、危险目标红框、指定音效静音、场景提亮</small></span></div></li><li><a class="dl-row mod-dl" style="--i:1" href="https://github.com/Lorrain233/Lorrain233.github.io/releases/download/mods-1.0.0/MiSideComfortMod-v1.0.0-Win64.zip" download="MiSideComfortMod-v1.0.0-Win64.zip" data-size="161.1 MB"><span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h4"></path></svg></span><span class="dl-info"><b>MiSideComfortMod-v1.0.0-Win64.zip</b><small>161.1 MB</small></span><span class="dl-btn"><span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 19h14"></path></svg></span><span>下载</span></span></a></li></ul></div></div></article><article class="u228-c card" role="listitem"><div class="u228-in"><div class="mod-head"><button class="u413-tr" type="button" aria-expanded="false" aria-label="展开介绍"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.8 6 4.8l3 3"></path></svg></button><b>星露谷运气计算 Mod</b></div><div class="u413-pn" role="region"><span class="u413-hl" aria-hidden="true"></span><ul class="u413-ls"><li><div class="u413-it" style="--i:0"><span class="u413-ic u413-c1" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.8h6L13.5 6v9.2h-9z"></path><path d="M10.3 3v3.2h3.1M6.8 9.2h4.4M6.8 11.9h2.8"></path></svg></span><span><b>介绍</b><small class="u228-desc">星露谷 1.6 用步数推算每日运气，不改存档；面板显示今日运气、明日运气与明日天气</small></span></div></li><li><a class="dl-row mod-dl" style="--i:1" href="运气推算-1.0.zip" download="运气推算-1.0.zip" data-size="17.4 KB"><span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h4"></path></svg></span><span class="dl-info"><b>运气推算-1.0.zip</b><small>17.4 KB</small></span><span class="dl-btn"><span class="dl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 19h14"></path></svg></span><span>下载</span></span></a></li></ul></div></div></article></div></section>
 
       <footer>© 2026 Lorrain · lorrain.qqc.me</footer>
       <div class="disclaimer">
@@ -359,4 +464,66 @@ a.u413-it:hover{text-decoration:none}
 })();
 </script>
 
+<script>
+/* 音乐播放器：自动播放 + 循环 + 按访客记住开关 */
+(function(){
+  var root = document.querySelector('.music'); if (!root) return;
+  var audio = root.querySelector('audio'), btn = root.querySelector('.music-play'), seek = root.querySelector('.music-seek');
+  var cur = root.querySelector('.music-cur'), rem = root.querySelector('.music-rem');
+  audio.volume = 0.4;
+  var KEY = 'lorrain-music-on-v2';
+  var want = true;
+  try { want = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
+  function save(on){ want = on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} }
+  function fmt(s){ s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function sync(){
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) { cur.textContent = fmt(audio.currentTime); rem.textContent = '-0:00'; return; }
+    var p = Math.min(1, (audio.currentTime || 0) / d);
+    seek.value = Math.round(p * 1000);
+    seek.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+    cur.textContent = fmt(audio.currentTime);
+    rem.textContent = '-' + fmt(Math.max(0, d - audio.currentTime));
+  }
+  function state(on){
+    root.classList.toggle('is-playing', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', (on ? '暂停' : '播放') + ' Wishing');
+  }
+  function start(){ var p = audio.play(); if (p && p.catch) p.catch(function(){ if (want) root.classList.add('is-blocked'); }); }
+  var events = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+  function cleanup(){ events.forEach(function(ev){ window.removeEventListener(ev, onGesture, true); }); }
+  function onGesture(e){
+    if (!want) return;
+    if (e.target && e.target.closest && e.target.closest('.music')) return;
+    cleanup();
+    if (audio.paused) start();
+  }
+  btn.addEventListener('click', function(){
+    if (audio.paused) { start(); }
+    else { save(false); audio.pause(); }
+  });
+  root.addEventListener('click', function(e){
+    if (!want || !audio.paused) return;
+    if (e.target.closest && (e.target.closest('.music-play') || e.target.closest('.music-seek'))) return;
+    start();
+  });
+  audio.addEventListener('play', function(){ root.classList.remove('is-blocked'); save(true); state(true); cleanup(); });
+  audio.addEventListener('pause', function(){ state(false); });
+  audio.addEventListener('timeupdate', sync);
+  audio.addEventListener('loadedmetadata', sync);
+  audio.addEventListener('ended', function(){ start(); });
+  audio.addEventListener('canplay', function(){ if (want && audio.paused) start(); });
+  seek.addEventListener('input', function(){
+    var d = audio.duration;
+    if (isFinite(d) && d > 0) { audio.currentTime = (seek.value / 1000) * d; sync(); }
+  });
+  if (want) {
+    events.forEach(function(ev){ window.addEventListener(ev, onGesture, true); });
+    start();
+  }
+  state(!audio.paused);
+  sync();
+})();
+</script>
 </body></html>
